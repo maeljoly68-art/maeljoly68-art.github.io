@@ -1,0 +1,26 @@
+{
+  "name": "Classeur · cartes Pokémon et scellé",
+  "short_name": "Classeur",
+  "description": "Inventaire de cartes Pokémon et de produits scellés : cotes Cardmarket, suivi d’extension en pages de classeur, plus-value. Hors ligne, données gardées sur l’appareil.",
+  "lang": "fr",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f1f4f8",
+  "theme_color": "#f1f4f8",
+  "categories": ["utilities", "lifestyle", "finance"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Ajouter une carte", "short_name": "Ajouter", "url": "./#/ajouter", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mes cartes", "short_name": "Cartes", "url": "./#/cartes", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Extensions", "url": "./#/extensions", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
