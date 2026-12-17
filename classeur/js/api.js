@@ -106,17 +106,35 @@ export const setLogo = (logo) => (logo ? `${logo}.webp` : "");
 
 // ———————————— Index des extensions (id → infos), utile pour nommer une carte à partir de son id
 
-let setIndexPromise = null;
-let setIndexLang = null;
+/** Extensions de Pokémon TCG Pocket (jeu numérique) : ids en capitales, « A1 », « B2a », « P-A ». */
+export const isDigitalSet = (id) => /^(?:[A-Z]\d+[a-z]?|P-[A-Z])$/.test(String(id || ""));
+
+const setIndexes = new Map(); // langue → Promise<Map(id → extension)>
 export function setIndex(lang) {
-  if (setIndexPromise && setIndexLang === lang) return setIndexPromise;
-  setIndexLang = lang;
-  setIndexPromise = api.listSets(lang).then((sets) => {
-    const map = new Map();
-    for (const s of sets || []) map.set(s.id, s);
-    return map;
-  }).catch((e) => { setIndexPromise = null; throw e; });
-  return setIndexPromise;
+  if (!setIndexes.has(lang)) {
+    setIndexes.set(lang, api.listSets(lang).then((sets) => {
+      const map = new Map();
+      for (const s of sets || []) if (!isDigitalSet(s.id)) map.set(s.id, s);
+      return map;
+    }).catch((e) => { setIndexes.delete(lang); throw e; }));
+  }
+  return setIndexes.get(lang);
+}
+
+/**
+ * Beaucoup de cartes n'ont pas d'image dans les autres langues que l'anglais.
+ * L'adresse de l'image anglaise se déduit de celle du logo de l'extension :
+ * « …/en/sm/sm7.5/logo » → « …/en/sm/sm7.5/3 ». Une seule requête, en cache.
+ */
+export async function withEnglishImages(lang, cards) {
+  if (lang === "en" || !cards.some((c) => !c.image)) return cards;
+  const en = await setIndex("en").catch(() => null);
+  if (!en) return cards;
+  return cards.map((c) => {
+    if (c.image) return c;
+    const logo = en.get(setIdOf(c.id, en))?.logo;
+    return logo && /\/logo$/.test(logo) ? { ...c, image: `${logo.slice(0, -5)}/${c.localId}` } : c;
+  });
 }
 
 /** Retrouve l'extension d'une carte depuis son id (« swsh3-136 » → « swsh3 »). */
@@ -149,8 +167,9 @@ export async function seriesWithSets(lang) {
   const details = await pool(series || [], 5, (s) => api.getSerie(lang, s.id));
   const out = [];
   (series || []).forEach((s, i) => {
+    if (s.id === "tcgp") return; // Pokémon TCG Pocket : cartes numériques, hors sujet ici
     const d = details[i];
-    const sets = d && !(d instanceof Error) && Array.isArray(d.sets) ? d.sets : [];
+    const sets = d && !(d instanceof Error) && Array.isArray(d.sets) ? d.sets.filter((x) => !isDigitalSet(x.id)) : [];
     out.push({ id: s.id, name: s.name, logo: s.logo, sets: [...sets].reverse(), releaseDate: d?.releaseDate });
   });
   return out.reverse();

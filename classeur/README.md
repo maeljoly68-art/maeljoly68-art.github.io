@@ -9,6 +9,8 @@ Adresse une fois la branche fusionnée dans `main` : <https://maeljoly68-art.git
 
 - **Ajouter une carte** par son nom (« Dracaufeu »), par son numéro (« 136/189 ») ou en parcourant une extension.
   Fiche, image et cote viennent de TCGdex, en 13 langues (français par défaut).
+  Quand une carte n’a pas d’image dans la langue choisie, l’image anglaise est utilisée si elle existe.
+  Les extensions de Pokémon TCG Pocket (jeu numérique) sont écartées.
 - **Décrire chaque exemplaire** : variante (normale, reverse, holo…), état (MT à PO), langue, quantité,
   carte gradée (PSA, CGC, BGS, PCA…, note, numéro de certificat), prix et date d’achat, emplacement, notes.
 - **Suivre la valeur** : cote Cardmarket en euros (tendance par défaut, ou moyenne sur 30 jours, sur 7 jours, prix de vente moyen, prix le plus bas),

@@ -10,6 +10,13 @@ let data = null;        // { lang, series }
 let loading = null;
 let error = null;
 
+/** « 165 cartes + 42 secrètes » ; les extensions promo n'ont pas de numérotation officielle. */
+function countText(cc) {
+  const off = cc?.official || 0, tot = cc?.total || 0;
+  if (off) return `${fmtInt(off)} carte${off > 1 ? "s" : ""}${tot > off ? ` + ${fmtInt(tot - off)} secrète${tot - off > 1 ? "s" : ""}` : ""}`;
+  return tot ? `${fmtInt(tot)} carte${tot > 1 ? "s" : ""}` : "";
+}
+
 function load(force = false) {
   const lang = state.settings.lang;
   if (!force && data?.lang === lang) return Promise.resolve(data);
@@ -29,7 +36,7 @@ function setCard(s, progress) {
     <span class="set-logo">${s.logo ? html`<img src="${setLogo(s.logo)}" alt="" loading="lazy" decoding="async" width="72" height="44" data-fallback="${html`<span class="code">${String(s.id).toUpperCase()}</span>`.toString()}">` : html`<span class="code">${String(s.id).toUpperCase()}</span>`}</span>
     <span>
       <span class="set-name">${s.name}</span>
-      <span class="set-meta">${progress ? `${fmtInt(have)} / ${fmtInt(den || 0)} cartes` : s.cardCount ? `${fmtInt(s.cardCount.official)} cartes${s.cardCount.total > s.cardCount.official ? ` + ${fmtInt(s.cardCount.total - s.cardCount.official)} secrètes` : ""}` : ""}</span>
+      <span class="set-meta">${progress ? `${fmtInt(have)} / ${fmtInt(den || 0)} cartes` : countText(s.cardCount)}</span>
       ${progress && den ? html`<progress class="meter" max="${den}" value="${Math.min(have, den)}" aria-label="Progression ${s.name}"></progress>` : ""}
     </span>
   </a>`;

@@ -2,7 +2,7 @@
 
 import { html, icon, norm, debounce, plural, cmpLocalId } from "../util.js";
 import { state, ownedCopies } from "../store.js";
-import { api, setIndex, setIdOf, searchByNumber, sortSetCards, LANGS } from "../api.js";
+import { api, setIndex, setIdOf, searchByNumber, sortSetCards, withEnglishImages, isDigitalSet, LANGS } from "../api.js";
 import { cardImage, loadingBlock, errorBlock } from "../ui.js";
 import { openCardAdd, openSealedEditor } from "../editor.js";
 
@@ -85,8 +85,9 @@ async function search(root, { append = false } = {}) {
     } else {
       const page = append ? ui.page + 1 : 1;
       const r = await api.searchCards(l, q, page, PER_PAGE);
-      results = append ? [...ui.results, ...(r || [])] : (r || []);
       more = (r || []).length === PER_PAGE;
+      const fresh = (r || []).filter((c) => !isDigitalSet(setIdOf(c.id, sets?.index)));
+      results = append ? [...ui.results, ...fresh] : fresh;
       if (append) ui.page = page;
       // Les plus récentes d'abord : l'id commence par l'extension, l'ordre de l'API suit la base
       if (!append && sets?.index) {
@@ -94,6 +95,7 @@ async function search(root, { append = false } = {}) {
         results.sort((a, b) => (order.get(setIdOf(b.id, sets.index)) ?? -1) - (order.get(setIdOf(a.id, sets.index)) ?? -1) || cmpLocalId(a.localId, b.localId));
       }
     }
+    results = await withEnglishImages(l, results);
     if (my !== token) return;
     ui.results = results;
     ui.more = more;
