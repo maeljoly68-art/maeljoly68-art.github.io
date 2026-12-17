@@ -7,7 +7,7 @@ import { db } from "../db.js";
 import { toast, confirmDialog } from "../ui.js";
 import { exportJSON, exportCSV, importFile } from "../io.js";
 
-export const APP_VERSION = "1.0.0";
+export const APP_VERSION = "1.1.0";
 
 function applyTheme(theme) {
   const root = document.documentElement;

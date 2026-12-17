@@ -8,11 +8,11 @@ import { openItem } from "../editor.js";
 const ui = { status: "owned", q: "", set: "", sort: "value" };
 
 const SORTS = [
-  ["value", "Valeur décroissante"],
-  ["recent", "Ajout le plus récent"],
-  ["name", "Nom (A → Z)"],
-  ["set", "Extension et numéro"],
-  ["buy", "Prix d’achat décroissant"],
+  ["value", "Par valeur"],
+  ["recent", "Par date d’ajout"],
+  ["name", "Par nom"],
+  ["set", "Par extension"],
+  ["buy", "Par prix d’achat"],
 ];
 
 const cards = () => state.items.filter((i) => i.kind === "card");

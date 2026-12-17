@@ -6,7 +6,7 @@ import { sealedRow, emptyState } from "../ui.js";
 import { openItem, openSealedEditor } from "../editor.js";
 
 const ui = { status: "owned", q: "", type: "", sort: "value" };
-const SORTS = [["value", "Valeur décroissante"], ["pnl", "Plus-value décroissante"], ["recent", "Ajout le plus récent"], ["name", "Nom (A → Z)"]];
+const SORTS = [["value", "Par valeur"], ["pnl", "Par plus-value"], ["recent", "Par date d’ajout"], ["name", "Par nom"]];
 const sealed = () => state.items.filter((i) => i.kind === "sealed");
 const pnl = (i) => { const v = totalValue(i), c = totalCost(i); return v != null && c != null ? v - c : null; };
 

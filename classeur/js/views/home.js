@@ -124,7 +124,7 @@ export default {
 
       ${topCards.length ? html`<section class="block" aria-labelledby="h-top">
         <div class="block-head"><h2 id="h-top">Les cartes qui valent le plus</h2><a href="#/cartes">Toutes les cartes</a></div>
-        <div class="tiles">${topCards.map((it) => cardTile(it))}</div>
+        <div class="tiles tiles-row">${topCards.map((it) => cardTile(it))}</div>
       </section>` : ""}
 
       ${topSealed.length ? html`<section class="block" aria-labelledby="h-sealed">

@@ -1,7 +1,7 @@
 // Service worker : l'interface marche hors ligne ; les images de cartes déjà vues restent disponibles.
 // Les réponses de l'API ne passent pas par ici : l'application les garde elle-même dans IndexedDB.
 
-const VERSION = "classeur-1.0.0";
+const VERSION = "classeur-1.1.0";
 const SHELL_CACHE = `${VERSION}-shell`;
 const IMG_CACHE = "classeur-img";
 const IMG_MAX = 1500;
